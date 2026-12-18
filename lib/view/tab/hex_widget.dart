@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:network_capture/adapter/capture_screen_adapter.dart';
 import 'package:network_capture/util/dialog_util.dart';
 import 'package:network_capture/util/hex_util.dart';
@@ -16,11 +16,7 @@ class HexWidget extends StatefulWidget {
   final String? text;
   final bool safeBottom;
 
-  const HexWidget({
-    required this.text,
-    this.safeBottom = false,
-    super.key,
-  });
+  const HexWidget({required this.text, this.safeBottom = false, super.key});
 
   @override
   State<StatefulWidget> createState() => _HexWidgetState();
@@ -45,9 +41,7 @@ class _HexWidgetState extends State<HexWidget>
     super.build(context);
     if (_list == null) {
       return const Center(
-        child: CircularProgressIndicator(
-          color: Color(0XFFFF9900),
-        ),
+        child: CircularProgressIndicator(color: Color(0XFFFF9900)),
       );
     }
     return Padding(
@@ -60,8 +54,9 @@ class _HexWidgetState extends State<HexWidget>
               return SizedBox(height: 2.cw);
             },
             padding: EdgeInsets.only(
-              bottom:
-                  widget.safeBottom ? MediaQuery.of(context).padding.bottom : 0,
+              bottom: widget.safeBottom
+                  ? MediaQuery.of(context).padding.bottom
+                  : 0,
             ),
             physics: const ClampingScrollPhysics(),
             itemBuilder: (_, index) {

@@ -1,8 +1,4 @@
-/// createTime: 2023/10/20 on 21:05
-/// desc:
-///
-/// @author azhon
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:network_capture/adapter/capture_screen_adapter.dart';
 import 'package:network_capture/db/app_db.dart';
@@ -12,6 +8,10 @@ import 'package:network_capture/view/widget/remove_ripple_widget.dart';
 import 'package:network_capture/view/widget/request_item_widget.dart';
 import 'package:network_capture/view/widget/search_widget.dart';
 
+/// createTime: 2023/10/20 on 21:05
+/// desc:
+///
+/// @author azhon
 class NetworkListWidget extends StatefulWidget {
   const NetworkListWidget({super.key});
 

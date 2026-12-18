@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:network_capture/adapter/capture_screen_adapter.dart';
 import 'package:network_capture/util/dialog_util.dart';
 import 'package:network_capture/view/widget/remove_ripple_widget.dart';
@@ -11,11 +11,7 @@ class TextWidget extends StatelessWidget {
   final String? text;
   final bool safeBottom;
 
-  const TextWidget({
-    required this.text,
-    this.safeBottom = false,
-    super.key,
-  });
+  const TextWidget({required this.text, this.safeBottom = false, super.key});
 
   @override
   Widget build(BuildContext context) {

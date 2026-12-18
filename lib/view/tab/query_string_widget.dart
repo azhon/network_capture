@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:network_capture/adapter/capture_screen_adapter.dart';
 import 'package:network_capture/util/dialog_util.dart';
 
@@ -41,13 +41,10 @@ class QueryStringWidget extends StatelessWidget {
                   const FractionColumnWidth(0.1),
                 ),
               },
-              children: [
-                    _tableHeader(),
-                  ] +
+              children:
+                  [_tableHeader()] +
                   params.keys
-                      .map(
-                        (e) => _tableRow(context, e, params[e], ++line),
-                      )
+                      .map((e) => _tableRow(context, e, params[e], ++line))
                       .toList(),
             ),
           );
@@ -58,9 +55,7 @@ class QueryStringWidget extends StatelessWidget {
 
   TableRow _tableHeader() {
     return TableRow(
-      decoration: const BoxDecoration(
-        color: Color(0xFFF5F5F5),
-      ),
+      decoration: const BoxDecoration(color: Color(0xFFF5F5F5)),
       children: [
         Padding(
           padding: EdgeInsets.only(left: leftPadding),
