@@ -1,15 +1,13 @@
 import 'package:dio/dio.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:network_capture/network_capture.dart';
 
 final navGK = GlobalKey<NavigatorState>();
 
 void main() {
-  runApp(NetworkCaptureApp(
-    navigatorKey: navGK,
-    enable: true,
-    child: const MyApp(),
-  ));
+  runApp(
+    NetworkCaptureApp(navigatorKey: navGK, enable: true, child: const MyApp()),
+  );
 }
 
 class MyApp extends StatelessWidget {
@@ -53,10 +51,7 @@ class _MyHomePageState extends State<MyHomePage> {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.blue,
-        title: Text(
-          widget.title,
-          style: const TextStyle(color: Colors.white),
-        ),
+        title: Text(widget.title, style: const TextStyle(color: Colors.white)),
       ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
@@ -70,7 +65,9 @@ class _MyHomePageState extends State<MyHomePage> {
                   child: Container(
                     color: Colors.blue,
                     padding: const EdgeInsets.symmetric(
-                        vertical: 10, horizontal: 16),
+                      vertical: 10,
+                      horizontal: 16,
+                    ),
                     child: const Text(
                       'Get Request',
                       style: TextStyle(color: Colors.white),
@@ -83,7 +80,9 @@ class _MyHomePageState extends State<MyHomePage> {
                   child: Container(
                     color: Colors.blue,
                     padding: const EdgeInsets.symmetric(
-                        vertical: 10, horizontal: 16),
+                      vertical: 10,
+                      horizontal: 16,
+                    ),
                     child: const Text(
                       'Post Request',
                       style: TextStyle(color: Colors.white),
@@ -103,20 +102,28 @@ class _MyHomePageState extends State<MyHomePage> {
   }
 
   void _get() {
-    dio.get('https://www.wanandroid.com/banner/json',
-        queryParameters: {'id': '323', 'name': 'azhon'}).then((value) {
-      setState(() {
-        result = value.toString();
-      });
-    });
+    dio
+        .get(
+          'https://www.wanandroid.com/banner/json',
+          queryParameters: {'id': '323', 'name': 'azhon'},
+        )
+        .then((value) {
+          setState(() {
+            result = value.toString();
+          });
+        });
   }
 
   void _post() {
-    dio.post('https://www.wanandroid.com/user/login',
-        data: {'username': 'a_zhon', 'password': '12345'}).then((value) {
-      setState(() {
-        result = value.toString();
-      });
-    });
+    dio
+        .post(
+          'https://www.wanandroid.com/user/login',
+          data: {'username': 'a_zhon', 'password': '12345'},
+        )
+        .then((value) {
+          setState(() {
+            result = value.toString();
+          });
+        });
   }
 }
