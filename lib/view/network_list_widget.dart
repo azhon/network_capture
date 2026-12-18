@@ -29,12 +29,9 @@ class NetworkListWidget extends StatefulWidget {
             topRight: Radius.circular(16.cw),
           ),
         ),
-        builder: (_) {
-          final height = MediaQuery.of(_).size.height * 0.85;
-          return SizedBox(
-            height: height,
-            child: const NetworkListWidget(),
-          );
+        builder: (context) {
+          final height = MediaQuery.of(context).size.height * 0.85;
+          return SizedBox(height: height, child: const NetworkListWidget());
         },
       ),
     );
