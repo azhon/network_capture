@@ -1,3 +1,6 @@
+## 1.3.1
+* sqflite replace to objectBox
+* 
 ## 1.3.0
 * flutter sdk update to 3.50.3
 
