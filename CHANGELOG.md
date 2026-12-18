@@ -1,3 +1,6 @@
+## 1.3.0
+* flutter sdk update to 3.50.3
+
 ## 1.2.3
 * fix large params error
 * add delete item
