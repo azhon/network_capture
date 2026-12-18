@@ -5,10 +5,12 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:network_capture/adapter/capture_screen_adapter.dart';
+import 'package:network_capture/db/table/network_history_table.dart';
+import 'package:network_capture/generated/object_box/objectbox.g.dart';
 import 'package:network_capture/view/widget/remove_ripple_widget.dart';
 
 class SearchWidget extends StatefulWidget {
-  final ValueChanged<List<dynamic>?>? search;
+  final ValueChanged<Condition<NetworkHistoryTable>?>? search;
 
   const SearchWidget({super.key, this.search});
 
@@ -165,10 +167,7 @@ class _SearchWidgetState extends State<SearchWidget>
       behavior: HitTestBehavior.opaque,
       child: Padding(
         padding: EdgeInsets.only(right: 16.cw),
-        child: const Icon(
-          Icons.search,
-          color: Colors.grey,
-        ),
+        child: const Icon(Icons.search, color: Colors.grey),
       ),
       onTap: () {
         _animationController.forward();
@@ -177,30 +176,24 @@ class _SearchWidgetState extends State<SearchWidget>
     );
   }
 
-  List<dynamic>? _generateCondition() {
-    final List<String> where = [];
-    final List<Object> args = [];
+  Condition<NetworkHistoryTable>? _generateCondition() {
+    Condition<NetworkHistoryTable> condition = NetworkHistoryTable_.id
+        .notNull();
     _condition.forEach((e) {
       if (!e.check) {
         return;
       }
       if (e.type == CheckStatus.method) {
-        where.add('method = ?');
-        args.add(e.title);
+        condition &= NetworkHistoryTable_.method.equals(e.title);
       }
       if (e.title == '=200') {
-        where.add('statusCode = ?');
-        args.add(200);
+        condition &= NetworkHistoryTable_.statusCode.equals(200);
       }
       if (e.title == '!=200') {
-        where.add('statusCode != ?');
-        args.add(200);
+        condition &= NetworkHistoryTable_.statusCode.notEquals(200);
       }
     });
-    if (where.isEmpty) {
-      return null;
-    }
-    return [where.join(' AND '), args];
+    return condition;
   }
 
   void _inputSearch(String text) {
@@ -210,12 +203,10 @@ class _SearchWidgetState extends State<SearchWidget>
       widget.search?.call(null);
       return;
     }
-    widget.search?.call(
-      [
-        'url like ? OR params like ?',
-        ['%$text%', '%$text%'],
-      ],
-    );
+    final condition = NetworkHistoryTable_.url
+        .contains(text)
+        .or(NetworkHistoryTable_.params.contains(text));
+    widget.search?.call(condition);
 
     setState(() {});
   }

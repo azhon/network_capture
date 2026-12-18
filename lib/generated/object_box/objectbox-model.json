@@ -1,0 +1,87 @@
+{
+  "_note1": "KEEP THIS FILE! Check it into a version control system (VCS) like git.",
+  "_note2": "ObjectBox manages crucial IDs for your object model. See docs for details.",
+  "_note3": "If you have VCS merge conflicts, you must resolve them according to ObjectBox docs.",
+  "entities": [
+    {
+      "id": "1:9134845570400028012",
+      "lastPropertyId": "12:2686816884179775744",
+      "name": "NetworkHistoryTable",
+      "properties": [
+        {
+          "id": "1:4144661625857872879",
+          "name": "id",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "2:4934875245252008383",
+          "name": "method",
+          "type": 9
+        },
+        {
+          "id": "3:2020213247251524440",
+          "name": "url",
+          "type": 9
+        },
+        {
+          "id": "4:6884124315750103360",
+          "name": "reqHeaders",
+          "type": 9
+        },
+        {
+          "id": "5:6990131236264848791",
+          "name": "params",
+          "type": 9
+        },
+        {
+          "id": "6:2802363371137436692",
+          "name": "startTime",
+          "type": 6
+        },
+        {
+          "id": "7:7813645124823590563",
+          "name": "respHeaders",
+          "type": 9
+        },
+        {
+          "id": "8:1948121051846103430",
+          "name": "response",
+          "type": 9
+        },
+        {
+          "id": "9:8655324815637404763",
+          "name": "endTime",
+          "type": 6
+        },
+        {
+          "id": "10:9028173875421519342",
+          "name": "statusCode",
+          "type": 6
+        },
+        {
+          "id": "11:8509167652812546769",
+          "name": "reasonPhrase",
+          "type": 9
+        },
+        {
+          "id": "12:2686816884179775744",
+          "name": "contentLength",
+          "type": 6
+        }
+      ],
+      "relations": []
+    }
+  ],
+  "lastEntityId": "1:9134845570400028012",
+  "lastIndexId": "0:0",
+  "lastRelationId": "0:0",
+  "lastSequenceId": "0:0",
+  "modelVersion": 5,
+  "modelVersionParserMinimum": 5,
+  "retiredEntityUids": [],
+  "retiredIndexUids": [],
+  "retiredPropertyUids": [],
+  "retiredRelationUids": [],
+  "version": 1
+}

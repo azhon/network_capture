@@ -31,10 +31,7 @@ class CaptureDioInterceptor extends InterceptorsWrapper {
   }
 
   @override
-  void onResponse(
-    Response response,
-    ResponseInterceptorHandler handler,
-  ) {
+  void onResponse(Response response, ResponseInterceptorHandler handler) {
     if (ncEnable) {
       _saveHttp(response.requestOptions, response, null);
     }
@@ -53,19 +50,20 @@ class CaptureDioInterceptor extends InterceptorsWrapper {
       url: request.uri.toString(),
       params: _getParams(request),
       startTime: startTime?.millisecondsSinceEpoch,
-      requestHeaders: request.headers,
+      reqHeaders: jsonEncode(request.headers),
     );
     table.endTime = DateTime.now().millisecondsSinceEpoch;
     if (response == null) {
       table.reasonPhrase = err?.message;
     } else {
-      table.responseHeaders = table.transformHeaders(response.headers);
+      final respHeader = table.transformHeaders(response.headers);
+      table.respHeaders = jsonEncode(respHeader);
       table.statusCode = response.statusCode;
       table.reasonPhrase = response.statusMessage;
 
       ///判断返回的数据类型
       final String contentType =
-          table.responseHeaders?[HttpHeaders.contentTypeHeader] ?? '';
+          respHeader[HttpHeaders.contentTypeHeader] ?? '';
       if (contentType.contains(Constant.jsonH)) {
         table.response = jsonEncode(response.data);
       } else {
@@ -76,7 +74,7 @@ class CaptureDioInterceptor extends InterceptorsWrapper {
     _isTooLarge(table);
 
     ///保存
-    AppDb.instance.insert(NetworkHistoryTable.tableName, table.toMap());
+    AppDb.instance.table<NetworkHistoryTable>().put(table);
   }
 
   ///参数处理

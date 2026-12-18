@@ -4,6 +4,7 @@ import 'package:network_capture/adapter/capture_screen_adapter.dart';
 import 'package:network_capture/db/app_db.dart';
 import 'package:network_capture/db/table/network_history_table.dart';
 import 'package:network_capture/generated/assets/network_capture_assets.dart';
+import 'package:network_capture/generated/object_box/objectbox.g.dart';
 import 'package:network_capture/view/widget/remove_ripple_widget.dart';
 import 'package:network_capture/view/widget/request_item_widget.dart';
 import 'package:network_capture/view/widget/search_widget.dart';
@@ -39,21 +40,21 @@ class NetworkListWidget extends StatefulWidget {
 }
 
 class _NetworkListWidgetState extends State<NetworkListWidget> {
-  List<Map<String, Object?>>? list;
+  List<NetworkHistoryTable>? list;
 
   @override
   void initState() {
     super.initState();
-    _refresh(null, null);
+    _refresh(null);
   }
 
-  Future<void> _refresh(String? where, List<Object?>? whereArgs) async {
-    final value = await AppDb.instance.query(
-      NetworkHistoryTable.tableName,
-      where: where,
-      whereArgs: whereArgs,
-      orderBy: 'id DESC',
-    );
+  Future<void> _refresh(Condition<NetworkHistoryTable>? condition) async {
+    final box = AppDb.instance.table<NetworkHistoryTable>();
+    final value = await box
+        .query(condition)
+        .order(NetworkHistoryTable_.id, flags: Order.descending)
+        .build()
+        .findAsync();
     setState(() {
       list = value;
     });
@@ -69,11 +70,7 @@ class _NetworkListWidgetState extends State<NetworkListWidget> {
           _header(),
           Padding(
             padding: EdgeInsets.only(top: 4.cw),
-            child: SearchWidget(
-              search: (List<dynamic>? sql) {
-                _refresh(sql?.first, sql?.last);
-              },
-            ),
+            child: SearchWidget(search: _refresh),
           ),
           if (list?.isEmpty ?? true)
             _emptyView()
@@ -94,7 +91,7 @@ class _NetworkListWidgetState extends State<NetworkListWidget> {
                       return SizedBox(height: 10.cw);
                     },
                     itemBuilder: (_, index) {
-                      final table = NetworkHistoryTable.fromMap(list![index]);
+                      final table = list![index];
                       return RequestItemWidget(
                         table: table,
                         onDelete: () => _onDelete(table),
@@ -138,7 +135,7 @@ class _NetworkListWidgetState extends State<NetworkListWidget> {
                 ),
               ),
               onTap: () {
-                AppDb.instance.delete(NetworkHistoryTable.tableName);
+                AppDb.instance.table<NetworkHistoryTable>().removeAll();
                 Navigator.of(context).pop();
               },
             ),
@@ -161,14 +158,10 @@ class _NetworkListWidgetState extends State<NetworkListWidget> {
   }
 
   Future<void> _onDelete(NetworkHistoryTable table) async {
-    final lines = await AppDb.instance.delete(
-      NetworkHistoryTable.tableName,
-      where: 'id = ?',
-      whereArgs: [table.id],
-    );
-    if (lines <= 0) {
+    final res = AppDb.instance.table<NetworkHistoryTable>().remove(table.id);
+    if (!res) {
       return;
     }
-    await _refresh(null, null);
+    await _refresh(null);
   }
 }

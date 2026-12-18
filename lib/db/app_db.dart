@@ -1,14 +1,12 @@
-import 'package:network_capture/db/table/network_history_table.dart';
-import 'package:sqflite/sqflite.dart';
+import 'package:network_capture/generated/object_box/objectbox.g.dart';
+import 'package:path_provider/path_provider.dart';
 
 /// createTime: 2023/10/20 on 21:26
 /// desc:
 ///
 /// @author azhon
 class AppDb {
-  final String _dbName = 'networkCapture.db';
-  late String _path;
-  late Database _db;
+  late Store _store;
 
   factory AppDb() => _getInstance();
 
@@ -23,59 +21,16 @@ class AppDb {
   AppDb._internal();
 
   Future<bool> init() async {
-    final databasesPath = await getDatabasesPath();
-    _path = '$databasesPath/$_dbName';
-    _db = await open();
+    final directory = await getApplicationDocumentsDirectory();
+    final path = '${directory.path}/networkCapture';
+    _store = await openStore(maxDBSizeInKB: 1024 * 1024 * 10, directory: path);
     return true;
   }
 
-  Future<Database> open() async {
-    return openDatabase(
-      _path,
-      version: 1,
-      onCreate: (db, version) async {
-        ///create tables
-        await db.execute(NetworkHistoryTable.createTable());
-      },
-      onUpgrade: (db, oldVersion, newVersion) async {
-        final batch = db.batch();
-        await db.execute(NetworkHistoryTable.drop());
-        await batch.commit();
-      },
-    );
-  }
+  Store get store => _store;
 
-  Future<int> insert(String table, Map<String, Object?> values) {
-    return _db.insert(table, values);
-  }
-
-  Future<int> delete(String table, {String? where, List<Object?>? whereArgs}) {
-    return _db.delete(table, where: where, whereArgs: whereArgs);
-  }
-
-  Future<List<Map<String, Object?>>> query(
-    String table, {
-    bool? distinct,
-    List<String>? columns,
-    String? where,
-    List<Object?>? whereArgs,
-    String? groupBy,
-    String? having,
-    String? orderBy,
-    int? limit,
-    int? offset,
-  }) {
-    return _db.query(
-      table,
-      distinct: distinct,
-      columns: columns,
-      where: where,
-      whereArgs: whereArgs,
-      groupBy: groupBy,
-      having: having,
-      orderBy: orderBy,
-      limit: limit,
-      offset: offset,
-    );
+  ///获取要操作的数据库 表
+  Box<T> table<T>() {
+    return _store.box<T>();
   }
 }
